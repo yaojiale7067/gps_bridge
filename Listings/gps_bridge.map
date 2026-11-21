@@ -1,0 +1,862 @@
+Component: Arm Compiler for Embedded 6.24 Tool: armlink [5f371500]
+
+==============================================================================
+
+Section Cross References
+
+    main.o(.text.main) refers to board.o(.text.clock_config) for clock_config
+    main.o(.text.main) refers to board.o(.text.systick_init) for systick_init
+    main.o(.text.main) refers to dbg.o(.text.dbg_init) for dbg_init
+    main.o(.text.main) refers to dbg.o(.text.dbg_printf) for dbg_printf
+    main.o(.text.main) refers to softuart.o(.text.su_init) for su_init
+    main.o(.text.main) refers to softuart.o(.text.su_attach) for su_attach
+    main.o(.text.main) refers to main.o(.data.s_gps_ch) for s_gps_ch
+    main.o(.text.main) refers to gps.o(.text.gps_reset) for gps_reset
+    main.o(.text.main) refers to link.o(.text.link_set_gps_ch) for link_set_gps_ch
+    main.o(.text.main) refers to link.o(.text.link_init) for link_init
+    main.o(.text.main) refers to main.o(.rodata.str1.1) for .L.str.6
+    main.o(.text.main) refers to board.o(.text.millis) for millis
+    main.o(.text.main) refers to gps.o(.text.gps_poll) for gps_poll
+    main.o(.text.main) refers to link.o(.text.link_poll) for link_poll
+    main.o(.text.main) refers to gps.o(.bss.g_gps) for g_gps
+    main.o(.text.main) refers to gps.o(.bss.g_gps_stat) for g_gps_stat
+    main.o(.text.main) refers to softuart.o(.text.su_ovf_count) for su_ovf_count
+    main.o(.text.main) refers to softuart.o(.text.su_ferr_count) for su_ferr_count
+    main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.clock_config) refers to board.o(.text.clock_config) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.systick_init) refers to board.o(.text.systick_init) for [Anonymous Symbol]
+    board.o(.text.SysTick_Handler) refers to board.o(.bss.s_ms) for s_ms
+    board.o(.ARM.exidx.text.SysTick_Handler) refers to board.o(.text.SysTick_Handler) for [Anonymous Symbol]
+    board.o(.text.millis) refers to board.o(.bss.s_ms) for s_ms
+    board.o(.ARM.exidx.text.millis) refers to board.o(.text.millis) for [Anonymous Symbol]
+    board.o(.text.delay_ms) refers to board.o(.bss.s_ms) for s_ms
+    board.o(.ARM.exidx.text.delay_ms) refers to board.o(.text.delay_ms) for [Anonymous Symbol]
+    softuart.o(.text.TIM3_IRQHandler) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.TIM3_IRQHandler) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.TIM3_IRQHandler) refers to softuart.o(.text.TIM3_IRQHandler) for [Anonymous Symbol]
+    softuart.o(.text.su_init) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.text.su_init) refers to memseta.o(.text) for __aeabi_memclr
+    softuart.o(.text.su_init) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_init) refers to softuart.o(.data.s_baud) for s_baud
+    softuart.o(.ARM.exidx.text.su_init) refers to softuart.o(.text.su_init) for [Anonymous Symbol]
+    softuart.o(.text.su_attach) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_attach) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_attach) refers to softuart.o(.text.su_attach) for [Anonymous Symbol]
+    softuart.o(.text.su_set_baud) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_set_baud) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.text.su_set_baud) refers to softuart.o(.data.s_baud) for s_baud
+    softuart.o(.ARM.exidx.text.su_set_baud) refers to softuart.o(.text.su_set_baud) for [Anonymous Symbol]
+    softuart.o(.text.su_get_baud) refers to softuart.o(.data.s_baud) for s_baud
+    softuart.o(.ARM.exidx.text.su_get_baud) refers to softuart.o(.text.su_get_baud) for [Anonymous Symbol]
+    softuart.o(.text.su_available) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_available) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_available) refers to softuart.o(.text.su_available) for [Anonymous Symbol]
+    softuart.o(.text.su_read) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_read) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_read) refers to softuart.o(.text.su_read) for [Anonymous Symbol]
+    softuart.o(.text.su_read_buf) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.text.su_read_buf) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.ARM.exidx.text.su_read_buf) refers to softuart.o(.text.su_read_buf) for [Anonymous Symbol]
+    softuart.o(.text.su_flush) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_flush) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_flush) refers to softuart.o(.text.su_flush) for [Anonymous Symbol]
+    softuart.o(.text.su_tx_free) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_tx_free) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_tx_free) refers to softuart.o(.text.su_tx_free) for [Anonymous Symbol]
+    softuart.o(.text.su_write) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_write) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_write) refers to softuart.o(.text.su_write) for [Anonymous Symbol]
+    softuart.o(.text.su_putc) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_putc) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_putc) refers to softuart.o(.text.su_putc) for [Anonymous Symbol]
+    softuart.o(.text.su_puts) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_puts) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_puts) refers to softuart.o(.text.su_puts) for [Anonymous Symbol]
+    softuart.o(.text.su_ovf_count) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_ovf_count) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_ovf_count) refers to softuart.o(.text.su_ovf_count) for [Anonymous Symbol]
+    softuart.o(.text.su_ferr_count) refers to softuart.o(.bss.s_ch_cnt) for s_ch_cnt
+    softuart.o(.text.su_ferr_count) refers to softuart.o(.bss.s_ch) for s_ch
+    softuart.o(.ARM.exidx.text.su_ferr_count) refers to softuart.o(.text.su_ferr_count) for [Anonymous Symbol]
+    gps.o(.text.gps_reset) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.text.gps_reset) refers to memseta.o(.text) for __aeabi_memclr4
+    gps.o(.text.gps_reset) refers to gps.o(.bss.g_gps_stat) for g_gps_stat
+    gps.o(.text.gps_reset) refers to gps.o(.bss.s_len) for s_len
+    gps.o(.text.gps_reset) refers to gps.o(.bss.s_last_len) for s_last_len
+    gps.o(.text.gps_reset) refers to gps.o(.bss.s_last) for s_last
+    gps.o(.ARM.exidx.text.gps_reset) refers to gps.o(.text.gps_reset) for [Anonymous Symbol]
+    gps.o(.text.gps_clear_stats) refers to gps.o(.bss.g_gps_stat) for g_gps_stat
+    gps.o(.ARM.exidx.text.gps_clear_stats) refers to gps.o(.text.gps_clear_stats) for [Anonymous Symbol]
+    gps.o(.text.nmea_last_line) refers to gps.o(.bss.s_last_len) for s_last_len
+    gps.o(.text.nmea_last_line) refers to gps.o(.bss.s_last) for s_last
+    gps.o(.text.nmea_last_line) refers to memmovea.o(.text) for __aeabi_memcpy
+    gps.o(.ARM.exidx.text.nmea_last_line) refers to gps.o(.text.nmea_last_line) for [Anonymous Symbol]
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.s_len) for s_len
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.s_line) for s_line
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.g_gps_stat) for g_gps_stat
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.s_last) for s_last
+    gps.o(.text.nmea_feed) refers to memmovea.o(.text) for __aeabi_memcpy4
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.s_last_len) for s_last_len
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.s_nfld) for s_nfld
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.s_fld) for s_fld
+    gps.o(.text.nmea_feed) refers to gps.o(.rodata.str1.1) for .L.str.5
+    gps.o(.text.nmea_feed) refers to gps.o(.text.sentence_is) for sentence_is
+    gps.o(.text.nmea_feed) refers to gps.o(.text.handle_rmc) for handle_rmc
+    gps.o(.text.nmea_feed) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.text.nmea_feed) refers to gps.o(.text.handle_gsa) for handle_gsa
+    gps.o(.text.nmea_feed) refers to board.o(.text.millis) for millis
+    gps.o(.ARM.exidx.text.nmea_feed) refers to gps.o(.text.nmea_feed) for [Anonymous Symbol]
+    gps.o(.text.gps_poll) refers to softuart.o(.text.su_read) for su_read
+    gps.o(.text.gps_poll) refers to gps.o(.text.nmea_feed) for nmea_feed
+    gps.o(.ARM.exidx.text.gps_poll) refers to gps.o(.text.gps_poll) for [Anonymous Symbol]
+    gps.o(.text.gps_send_nmea) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_send_nmea) refers to gps.o(.text.gps_send_nmea) for [Anonymous Symbol]
+    gps.o(.text.gps_pcfg_send) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_pcfg_send) refers to gps.o(.text.gps_pcfg_send) for [Anonymous Symbol]
+    gps.o(.text.gps_casic_baud) refers to gps.o(.rodata.str1.1) for .L.str
+    gps.o(.text.gps_casic_baud) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_casic_baud) refers to gps.o(.text.gps_casic_baud) for [Anonymous Symbol]
+    gps.o(.text.gps_casic_rate) refers to gps.o(.rodata.str1.1) for .L.str.1
+    gps.o(.text.gps_casic_rate) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_casic_rate) refers to gps.o(.text.gps_casic_rate) for [Anonymous Symbol]
+    gps.o(.text.gps_casic_mode) refers to gps.o(.rodata.str1.1) for .L.str.2
+    gps.o(.text.gps_casic_mode) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_casic_mode) refers to gps.o(.text.gps_casic_mode) for [Anonymous Symbol]
+    gps.o(.text.gps_casic_save) refers to gps.o(.rodata.str1.1) for .L.str.3
+    gps.o(.text.gps_casic_save) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_casic_save) refers to gps.o(.text.gps_casic_save) for [Anonymous Symbol]
+    gps.o(.text.gps_casic_version) refers to gps.o(.rodata.str1.1) for .L.str.4
+    gps.o(.text.gps_casic_version) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_casic_version) refers to gps.o(.text.gps_casic_version) for [Anonymous Symbol]
+    gps.o(.text.gps_ubx_send) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_ubx_send) refers to gps.o(.text.gps_ubx_send) for [Anonymous Symbol]
+    gps.o(.text.gps_ubx_cfg_prt) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_ubx_cfg_prt) refers to gps.o(.text.gps_ubx_cfg_prt) for [Anonymous Symbol]
+    gps.o(.text.gps_ubx_cfg_rate) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_ubx_cfg_rate) refers to gps.o(.text.gps_ubx_cfg_rate) for [Anonymous Symbol]
+    gps.o(.text.gps_ubx_cfg_save) refers to softuart.o(.text.su_write) for su_write
+    gps.o(.ARM.exidx.text.gps_ubx_cfg_save) refers to gps.o(.text.gps_ubx_cfg_save) for [Anonymous Symbol]
+    gps.o(.text.gps_lat_e7) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.ARM.exidx.text.gps_lat_e7) refers to gps.o(.text.gps_lat_e7) for [Anonymous Symbol]
+    gps.o(.text.gps_lon_e7) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.ARM.exidx.text.gps_lon_e7) refers to gps.o(.text.gps_lon_e7) for [Anonymous Symbol]
+    gps.o(.text.gps_lat_deg) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.text.gps_lat_deg) refers to fflti.o(.text) for __aeabi_i2f
+    gps.o(.text.gps_lat_deg) refers to fdiv.o(.text) for __aeabi_fdiv
+    gps.o(.ARM.exidx.text.gps_lat_deg) refers to gps.o(.text.gps_lat_deg) for [Anonymous Symbol]
+    gps.o(.text.gps_lon_deg) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.text.gps_lon_deg) refers to fflti.o(.text) for __aeabi_i2f
+    gps.o(.text.gps_lon_deg) refers to fdiv.o(.text) for __aeabi_fdiv
+    gps.o(.ARM.exidx.text.gps_lon_deg) refers to gps.o(.text.gps_lon_deg) for [Anonymous Symbol]
+    gps.o(.ARM.exidx.text.sentence_is) refers to gps.o(.text.sentence_is) for [Anonymous Symbol]
+    gps.o(.text.handle_rmc) refers to gps.o(.bss.s_nfld) for s_nfld
+    gps.o(.text.handle_rmc) refers to gps.o(.bss.g_gps_stat) for g_gps_stat
+    gps.o(.text.handle_rmc) refers to gps.o(.bss.s_fld) for s_fld
+    gps.o(.text.handle_rmc) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.text.handle_rmc) refers to board.o(.text.millis) for millis
+    gps.o(.ARM.exidx.text.handle_rmc) refers to gps.o(.text.handle_rmc) for [Anonymous Symbol]
+    gps.o(.text.handle_gsa) refers to gps.o(.bss.s_nfld) for s_nfld
+    gps.o(.text.handle_gsa) refers to gps.o(.bss.s_fld) for s_fld
+    gps.o(.text.handle_gsa) refers to gps.o(.bss.g_gps) for g_gps
+    gps.o(.ARM.exidx.text.handle_gsa) refers to gps.o(.text.handle_gsa) for [Anonymous Symbol]
+    link.o(.ARM.exidx.text.link_crc16) refers to link.o(.text.link_crc16) for [Anonymous Symbol]
+    link.o(.ARM.exidx.text.link_fix_encode) refers to link.o(.text.link_fix_encode) for [Anonymous Symbol]
+    link.o(.ARM.exidx.text.link_fix_decode) refers to link.o(.text.link_fix_decode) for [Anonymous Symbol]
+    link.o(.text.USART1_IRQHandler) refers to link.o(.bss.s_ring_head) for s_ring_head
+    link.o(.text.USART1_IRQHandler) refers to link.o(.bss.s_ring_tail) for s_ring_tail
+    link.o(.text.USART1_IRQHandler) refers to link.o(.bss.s_uart_ovf) for s_uart_ovf
+    link.o(.text.USART1_IRQHandler) refers to link.o(.bss.s_ring) for s_ring
+    link.o(.ARM.exidx.text.USART1_IRQHandler) refers to link.o(.text.USART1_IRQHandler) for [Anonymous Symbol]
+    link.o(.text.link_set_gps_ch) refers to link.o(.bss.s_gps_ch) for s_gps_ch
+    link.o(.ARM.exidx.text.link_set_gps_ch) refers to link.o(.text.link_set_gps_ch) for [Anonymous Symbol]
+    link.o(.text.link_init) refers to link.o(.bss.s_ring) for s_ring
+    link.o(.text.link_init) refers to link.o(.bss.s_ring_head) for s_ring_head
+    link.o(.text.link_init) refers to link.o(.bss.s_ring_tail) for s_ring_tail
+    link.o(.text.link_init) refers to link.o(.bss.s_rx_len) for s_rx_len
+    link.o(.text.link_init) refers to link.o(.bss.s_uart_ovf) for s_uart_ovf
+    link.o(.text.link_init) refers to link.o(.bss.s_crc_err) for s_crc_err
+    link.o(.text.link_init) refers to link.o(.bss.s_rx_frames) for s_rx_frames
+    link.o(.text.link_init) refers to link.o(.bss.s_stream_ms) for s_stream_ms
+    link.o(.text.link_init) refers to link.o(.bss.s_evt_seq) for s_evt_seq
+    link.o(.ARM.exidx.text.link_init) refers to link.o(.text.link_init) for [Anonymous Symbol]
+    link.o(.text.link_poll) refers to link.o(.bss.s_ring_tail) for s_ring_tail
+    link.o(.text.link_poll) refers to link.o(.bss.s_ring_head) for s_ring_head
+    link.o(.text.link_poll) refers to link.o(.bss.s_stream_ms) for s_stream_ms
+    link.o(.text.link_poll) refers to board.o(.text.millis) for millis
+    link.o(.text.link_poll) refers to link.o(.bss.s_stream_last) for s_stream_last
+    link.o(.text.link_poll) refers to gps.o(.bss.g_gps) for g_gps
+    link.o(.text.link_poll) refers to link.o(.bss.s_rx) for s_rx
+    link.o(.text.link_poll) refers to link.o(.bss.s_rx_len) for s_rx_len
+    link.o(.text.link_poll) refers to link.o(.bss.s_ring) for s_ring
+    link.o(.text.link_poll) refers to memmovea.o(.text) for __aeabi_memmove
+    link.o(.text.link_poll) refers to link.o(.bss.s_rx_frames) for s_rx_frames
+    link.o(.text.link_poll) refers to link.o(.bss.s_pl) for s_pl
+    link.o(.text.link_poll) refers to link.o(.bss.s_tx) for s_tx
+    link.o(.text.link_poll) refers to link.o(.bss.s_crc_err) for s_crc_err
+    link.o(.text.link_poll) refers to link.o(.bss.s_txt) for s_txt
+    link.o(.text.link_poll) refers to link.o(.data.s_proto) for s_proto
+    link.o(.text.link_poll) refers to board.o(.text.delay_ms) for delay_ms
+    link.o(.text.link_poll) refers to link.o(.bss.s_gps_ch) for s_gps_ch
+    link.o(.text.link_poll) refers to gps.o(.text.gps_casic_save) for gps_casic_save
+    link.o(.text.link_poll) refers to gps.o(.bss.g_gps_stat) for g_gps_stat
+    link.o(.text.link_poll) refers to softuart.o(.text.su_ovf_count) for su_ovf_count
+    link.o(.text.link_poll) refers to softuart.o(.text.su_ferr_count) for su_ferr_count
+    link.o(.text.link_poll) refers to link.o(.bss.s_uart_ovf) for s_uart_ovf
+    link.o(.text.link_poll) refers to gps.o(.text.gps_clear_stats) for gps_clear_stats
+    link.o(.text.link_poll) refers to link.o(.data.s_gps_baud) for s_gps_baud
+    link.o(.text.link_poll) refers to link.o(.data.s_gps_rate) for s_gps_rate
+    link.o(.text.link_poll) refers to gps.o(.text.gps_ubx_cfg_save) for gps_ubx_cfg_save
+    link.o(.text.link_poll) refers to gps.o(.text.gps_send_nmea) for gps_send_nmea
+    link.o(.text.link_poll) refers to gps.o(.text.nmea_last_line) for nmea_last_line
+    link.o(.text.link_poll) refers to link.o(.text.link_send) for link_send
+    link.o(.text.link_poll) refers to gps.o(.text.gps_casic_rate) for gps_casic_rate
+    link.o(.text.link_poll) refers to gps.o(.text.gps_casic_baud) for gps_casic_baud
+    link.o(.text.link_poll) refers to softuart.o(.text.su_set_baud) for su_set_baud
+    link.o(.text.link_poll) refers to softuart.o(.text.su_flush) for su_flush
+    link.o(.text.link_poll) refers to gps.o(.text.gps_ubx_cfg_prt) for gps_ubx_cfg_prt
+    link.o(.text.link_poll) refers to gps.o(.text.gps_ubx_cfg_rate) for gps_ubx_cfg_rate
+    link.o(.text.link_poll) refers to gps.o(.text.gps_casic_mode) for gps_casic_mode
+    link.o(.text.link_poll) refers to link.o(.bss.s_evt_seq) for s_evt_seq
+    link.o(.ARM.exidx.text.link_poll) refers to link.o(.text.link_poll) for [Anonymous Symbol]
+    link.o(.text.link_send) refers to link.o(.bss.s_tx) for s_tx
+    link.o(.ARM.exidx.text.link_send) refers to link.o(.text.link_send) for [Anonymous Symbol]
+    dbg.o(.ARM.exidx.text.dbg_putc) refers to dbg.o(.text.dbg_putc) for [Anonymous Symbol]
+    dbg.o(.ARM.exidx.text.dbg_puts) refers to dbg.o(.text.dbg_puts) for [Anonymous Symbol]
+    dbg.o(.text.dbg_printf) refers to dbg.o(.rodata.str1.1) for put_num.digits
+    dbg.o(.ARM.exidx.text.dbg_printf) refers to dbg.o(.text.dbg_printf) for [Anonymous Symbol]
+    dbg.o(.ARM.exidx.text.dbg_init) refers to dbg.o(.text.dbg_init) for [Anonymous Symbol]
+    startup_stm32f10x_md.o(RESET) refers to startup_stm32f10x_md.o(STACK) for __initial_sp
+    startup_stm32f10x_md.o(RESET) refers to startup_stm32f10x_md.o(.text) for Reset_Handler
+    startup_stm32f10x_md.o(RESET) refers to board.o(.text.SysTick_Handler) for SysTick_Handler
+    startup_stm32f10x_md.o(RESET) refers to softuart.o(.text.TIM3_IRQHandler) for TIM3_IRQHandler
+    startup_stm32f10x_md.o(RESET) refers to link.o(.text.USART1_IRQHandler) for USART1_IRQHandler
+    startup_stm32f10x_md.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    fdiv.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fdiv.o(.text) refers to fepilogue.o(.text) for _float_round
+    fflti.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fflti.o(.text) refers to fepilogue.o(.text) for _float_epilogue
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_stm32f10x_md.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_stm32f10x_md.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(.text.main) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(.text.main) for main
+    fepilogue.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing main.o(.text), (0 bytes).
+    Removing main.o(.ARM.exidx.text.main), (8 bytes).
+    Removing main.o(.ARM.use_no_argv), (4 bytes).
+    Removing board.o(.text), (0 bytes).
+    Removing board.o(.ARM.exidx.text.clock_config), (8 bytes).
+    Removing board.o(.ARM.exidx.text.systick_init), (8 bytes).
+    Removing board.o(.ARM.exidx.text.SysTick_Handler), (8 bytes).
+    Removing board.o(.ARM.exidx.text.millis), (8 bytes).
+    Removing board.o(.ARM.exidx.text.delay_ms), (8 bytes).
+    Removing softuart.o(.text), (0 bytes).
+    Removing softuart.o(.ARM.exidx.text.TIM3_IRQHandler), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_init), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_attach), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_set_baud), (8 bytes).
+    Removing softuart.o(.text.su_get_baud), (12 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_get_baud), (8 bytes).
+    Removing softuart.o(.text.su_available), (44 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_available), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_read), (8 bytes).
+    Removing softuart.o(.text.su_read_buf), (104 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_read_buf), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_flush), (8 bytes).
+    Removing softuart.o(.text.su_tx_free), (52 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_tx_free), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_write), (8 bytes).
+    Removing softuart.o(.text.su_putc), (130 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_putc), (8 bytes).
+    Removing softuart.o(.text.su_puts), (178 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_puts), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_ovf_count), (8 bytes).
+    Removing softuart.o(.ARM.exidx.text.su_ferr_count), (8 bytes).
+    Removing gps.o(.text), (0 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_reset), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_clear_stats), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.nmea_last_line), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.nmea_feed), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_poll), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_send_nmea), (8 bytes).
+    Removing gps.o(.text.gps_pcfg_send), (162 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_pcfg_send), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_casic_baud), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_casic_rate), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_casic_mode), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_casic_save), (8 bytes).
+    Removing gps.o(.text.gps_casic_version), (76 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_casic_version), (8 bytes).
+    Removing gps.o(.text.gps_ubx_send), (150 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_ubx_send), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_ubx_cfg_prt), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_ubx_cfg_rate), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_ubx_cfg_save), (8 bytes).
+    Removing gps.o(.text.gps_lat_e7), (12 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_lat_e7), (8 bytes).
+    Removing gps.o(.text.gps_lon_e7), (12 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_lon_e7), (8 bytes).
+    Removing gps.o(.text.gps_lat_deg), (30 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_lat_deg), (8 bytes).
+    Removing gps.o(.text.gps_lon_deg), (30 bytes).
+    Removing gps.o(.ARM.exidx.text.gps_lon_deg), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.sentence_is), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.handle_rmc), (8 bytes).
+    Removing gps.o(.ARM.exidx.text.handle_gsa), (8 bytes).
+    Removing link.o(.text), (0 bytes).
+    Removing link.o(.text.link_crc16), (60 bytes).
+    Removing link.o(.ARM.exidx.text.link_crc16), (8 bytes).
+    Removing link.o(.text.link_fix_encode), (58 bytes).
+    Removing link.o(.ARM.exidx.text.link_fix_encode), (8 bytes).
+    Removing link.o(.text.link_fix_decode), (58 bytes).
+    Removing link.o(.ARM.exidx.text.link_fix_decode), (8 bytes).
+    Removing link.o(.ARM.exidx.text.USART1_IRQHandler), (8 bytes).
+    Removing link.o(.ARM.exidx.text.link_set_gps_ch), (8 bytes).
+    Removing link.o(.ARM.exidx.text.link_init), (8 bytes).
+    Removing link.o(.ARM.exidx.text.link_poll), (8 bytes).
+    Removing link.o(.ARM.exidx.text.link_send), (8 bytes).
+    Removing dbg.o(.text), (0 bytes).
+    Removing dbg.o(.text.dbg_putc), (34 bytes).
+    Removing dbg.o(.ARM.exidx.text.dbg_putc), (8 bytes).
+    Removing dbg.o(.text.dbg_puts), (74 bytes).
+    Removing dbg.o(.ARM.exidx.text.dbg_puts), (8 bytes).
+    Removing dbg.o(.ARM.exidx.text.dbg_printf), (8 bytes).
+    Removing dbg.o(.ARM.exidx.text.dbg_init), (8 bytes).
+    Removing startup_stm32f10x_md.o(HEAP), (512 bytes).
+    Removing fdiv.o(.text), (124 bytes).
+    Removing fflti.o(.text), (18 bytes).
+    Removing fepilogue.o(.text), (110 bytes).
+
+85 unused section(s) (total 2492 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memmovea.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memmoveb.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
+    ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  fdiv.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  fflti.o ABSOLUTE
+    board.c                                  0x00000000   Number         0  board.o ABSOLUTE
+    dbg.c                                    0x00000000   Number         0  dbg.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    gps.c                                    0x00000000   Number         0  gps.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    link.c                                   0x00000000   Number         0  link.o ABSOLUTE
+    main.c                                   0x00000000   Number         0  main.o ABSOLUTE
+    softuart.c                               0x00000000   Number         0  softuart.o ABSOLUTE
+    startup_stm32f10x_md.s                   0x00000000   Number         0  startup_stm32f10x_md.o ABSOLUTE
+    RESET                                    0x08000000   Section      236  startup_stm32f10x_md.o(RESET)
+    .ARM.Collect$$$$00000000                 0x080000ec   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x080000ec   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x080000f0   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x080000f4   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x080000f4   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x080000f4   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    __lit__00000000                          0x080000fc   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .ARM.Collect$$$$0000000D                 0x080000fc   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x080000fc   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x080000fc   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    .text                                    0x08000100   Section      124  startup_stm32f10x_md.o(.text)
+    .text                                    0x0800017c   Section        0  memmovea.o(.text)
+    .text                                    0x080001bc   Section        0  memseta.o(.text)
+    .text                                    0x080001e0   Section       48  init.o(.text)
+    [Anonymous Symbol]                       0x08000210   Section        0  board.o(.text.SysTick_Handler)
+    [Anonymous Symbol]                       0x08000220   Section        0  softuart.o(.text.TIM3_IRQHandler)
+    [Anonymous Symbol]                       0x0800037c   Section        0  link.o(.text.USART1_IRQHandler)
+    [Anonymous Symbol]                       0x080003d4   Section        0  board.o(.text.clock_config)
+    [Anonymous Symbol]                       0x08000460   Section        0  dbg.o(.text.dbg_init)
+    [Anonymous Symbol]                       0x080004b0   Section        0  dbg.o(.text.dbg_printf)
+    [Anonymous Symbol]                       0x08000788   Section        0  board.o(.text.delay_ms)
+    [Anonymous Symbol]                       0x080007a0   Section        0  gps.o(.text.gps_casic_baud)
+    [Anonymous Symbol]                       0x080008a8   Section        0  gps.o(.text.gps_casic_mode)
+    [Anonymous Symbol]                       0x080009b0   Section        0  gps.o(.text.gps_casic_rate)
+    [Anonymous Symbol]                       0x08000ab8   Section        0  gps.o(.text.gps_casic_save)
+    [Anonymous Symbol]                       0x08000b04   Section        0  gps.o(.text.gps_clear_stats)
+    [Anonymous Symbol]                       0x08000b18   Section        0  gps.o(.text.gps_poll)
+    [Anonymous Symbol]                       0x08000b3c   Section        0  gps.o(.text.gps_reset)
+    [Anonymous Symbol]                       0x08000b80   Section        0  gps.o(.text.gps_send_nmea)
+    [Anonymous Symbol]                       0x08000c24   Section        0  gps.o(.text.gps_ubx_cfg_prt)
+    [Anonymous Symbol]                       0x08000cdc   Section        0  gps.o(.text.gps_ubx_cfg_rate)
+    [Anonymous Symbol]                       0x08000d78   Section        0  gps.o(.text.gps_ubx_cfg_save)
+    handle_gsa                               0x08000e0d   Thumb Code    92  gps.o(.text.handle_gsa)
+    [Anonymous Symbol]                       0x08000e0c   Section        0  gps.o(.text.handle_gsa)
+    handle_rmc                               0x08000e69   Thumb Code  1140  gps.o(.text.handle_rmc)
+    [Anonymous Symbol]                       0x08000e68   Section        0  gps.o(.text.handle_rmc)
+    [Anonymous Symbol]                       0x080012dc   Section        0  link.o(.text.link_init)
+    [Anonymous Symbol]                       0x080013a4   Section        0  link.o(.text.link_poll)
+    link_send                                0x0800338d   Thumb Code   210  link.o(.text.link_send)
+    [Anonymous Symbol]                       0x0800338c   Section        0  link.o(.text.link_send)
+    [Anonymous Symbol]                       0x08003460   Section        0  link.o(.text.link_set_gps_ch)
+    [Anonymous Symbol]                       0x0800346c   Section        0  main.o(.text.main)
+    [Anonymous Symbol]                       0x08003614   Section        0  board.o(.text.millis)
+    [Anonymous Symbol]                       0x08003620   Section        0  gps.o(.text.nmea_feed)
+    [Anonymous Symbol]                       0x08003cf0   Section        0  gps.o(.text.nmea_last_line)
+    sentence_is                              0x08003d3d   Thumb Code    66  gps.o(.text.sentence_is)
+    [Anonymous Symbol]                       0x08003d3c   Section        0  gps.o(.text.sentence_is)
+    [Anonymous Symbol]                       0x08003d80   Section        0  softuart.o(.text.su_attach)
+    [Anonymous Symbol]                       0x08003e80   Section        0  softuart.o(.text.su_ferr_count)
+    [Anonymous Symbol]                       0x08003ea8   Section        0  softuart.o(.text.su_flush)
+    [Anonymous Symbol]                       0x08003ed8   Section        0  softuart.o(.text.su_init)
+    [Anonymous Symbol]                       0x08003fe4   Section        0  softuart.o(.text.su_ovf_count)
+    [Anonymous Symbol]                       0x0800400c   Section        0  softuart.o(.text.su_read)
+    [Anonymous Symbol]                       0x08004048   Section        0  softuart.o(.text.su_set_baud)
+    [Anonymous Symbol]                       0x080040e4   Section        0  softuart.o(.text.su_write)
+    [Anonymous Symbol]                       0x08004190   Section        0  board.o(.text.systick_init)
+    i.__scatterload_copy                     0x080041b8   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x080041c6   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x080041c8   Section       14  handlers.o(i.__scatterload_zeroinit)
+    .L.str.4                                 0x080041d6   Data          19  main.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x080041d6   Section        0  main.o(.rodata.str1.1)
+    .L.str.6                                 0x080041e9   Data          52  main.o(.rodata.str1.1)
+    .L.str.7                                 0x0800421d   Data          56  main.o(.rodata.str1.1)
+    .L.str                                   0x08004255   Data           8  gps.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08004255   Section        0  gps.o(.rodata.str1.1)
+    .L.str.1                                 0x0800425d   Data           8  gps.o(.rodata.str1.1)
+    .L.str.2                                 0x08004265   Data           8  gps.o(.rodata.str1.1)
+    .L.str.4                                 0x08004274   Data           9  gps.o(.rodata.str1.1)
+    .L.str.3                                 0x08004276   Data           7  gps.o(.rodata.str1.1)
+    .L.str.5                                 0x0800427d   Data           4  gps.o(.rodata.str1.1)
+    put_num.digits                           0x08004281   Data          17  dbg.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08004281   Section        0  dbg.o(.rodata.str1.1)
+    s_baud                                   0x20000000   Data           4  softuart.o(.data.s_baud)
+    [Anonymous Symbol]                       0x20000000   Section        0  softuart.o(.data.s_baud)
+    s_gps_baud                               0x20000004   Data           4  link.o(.data.s_gps_baud)
+    [Anonymous Symbol]                       0x20000004   Section        0  link.o(.data.s_gps_baud)
+    s_gps_ch                                 0x20000008   Data           1  main.o(.data.s_gps_ch)
+    [Anonymous Symbol]                       0x20000008   Section        0  main.o(.data.s_gps_ch)
+    s_gps_rate                               0x2000000a   Data           2  link.o(.data.s_gps_rate)
+    [Anonymous Symbol]                       0x2000000a   Section        0  link.o(.data.s_gps_rate)
+    s_proto                                  0x2000000c   Data           1  link.o(.data.s_proto)
+    [Anonymous Symbol]                       0x2000000c   Section        0  link.o(.data.s_proto)
+    s_ch                                     0x20000050   Data         712  softuart.o(.bss.s_ch)
+    [Anonymous Symbol]                       0x20000050   Section        0  softuart.o(.bss.s_ch)
+    s_ch_cnt                                 0x20000318   Data           1  softuart.o(.bss.s_ch_cnt)
+    [Anonymous Symbol]                       0x20000318   Section        0  softuart.o(.bss.s_ch_cnt)
+    s_crc_err                                0x2000031a   Data           2  link.o(.bss.s_crc_err)
+    [Anonymous Symbol]                       0x2000031a   Section        0  link.o(.bss.s_crc_err)
+    s_evt_seq                                0x2000031c   Data           1  link.o(.bss.s_evt_seq)
+    [Anonymous Symbol]                       0x2000031c   Section        0  link.o(.bss.s_evt_seq)
+    s_fld                                    0x20000320   Data          80  gps.o(.bss.s_fld)
+    [Anonymous Symbol]                       0x20000320   Section        0  gps.o(.bss.s_fld)
+    s_gps_ch                                 0x20000370   Data           1  link.o(.bss.s_gps_ch)
+    [Anonymous Symbol]                       0x20000370   Section        0  link.o(.bss.s_gps_ch)
+    s_last                                   0x20000374   Data         101  gps.o(.bss.s_last)
+    [Anonymous Symbol]                       0x20000374   Section        0  gps.o(.bss.s_last)
+    s_last_len                               0x200003da   Data           2  gps.o(.bss.s_last_len)
+    [Anonymous Symbol]                       0x200003da   Section        0  gps.o(.bss.s_last_len)
+    s_len                                    0x200003dc   Data           1  gps.o(.bss.s_len)
+    [Anonymous Symbol]                       0x200003dc   Section        0  gps.o(.bss.s_len)
+    s_line                                   0x200003e0   Data         101  gps.o(.bss.s_line)
+    [Anonymous Symbol]                       0x200003e0   Section        0  gps.o(.bss.s_line)
+    s_ms                                     0x20000448   Data           4  board.o(.bss.s_ms)
+    [Anonymous Symbol]                       0x20000448   Section        0  board.o(.bss.s_ms)
+    s_nfld                                   0x2000044c   Data           1  gps.o(.bss.s_nfld)
+    [Anonymous Symbol]                       0x2000044c   Section        0  gps.o(.bss.s_nfld)
+    s_pl                                     0x20000450   Data         128  link.o(.bss.s_pl)
+    [Anonymous Symbol]                       0x20000450   Section        0  link.o(.bss.s_pl)
+    s_ring                                   0x200004d0   Data         256  link.o(.bss.s_ring)
+    [Anonymous Symbol]                       0x200004d0   Section        0  link.o(.bss.s_ring)
+    s_ring_head                              0x200005d0   Data           2  link.o(.bss.s_ring_head)
+    [Anonymous Symbol]                       0x200005d0   Section        0  link.o(.bss.s_ring_head)
+    s_ring_tail                              0x200005d2   Data           2  link.o(.bss.s_ring_tail)
+    [Anonymous Symbol]                       0x200005d2   Section        0  link.o(.bss.s_ring_tail)
+    s_rx                                     0x200005d4   Data         136  link.o(.bss.s_rx)
+    [Anonymous Symbol]                       0x200005d4   Section        0  link.o(.bss.s_rx)
+    s_rx_frames                              0x2000065c   Data           4  link.o(.bss.s_rx_frames)
+    [Anonymous Symbol]                       0x2000065c   Section        0  link.o(.bss.s_rx_frames)
+    s_rx_len                                 0x20000660   Data           2  link.o(.bss.s_rx_len)
+    [Anonymous Symbol]                       0x20000660   Section        0  link.o(.bss.s_rx_len)
+    s_stream_last                            0x20000664   Data           4  link.o(.bss.s_stream_last)
+    [Anonymous Symbol]                       0x20000664   Section        0  link.o(.bss.s_stream_last)
+    s_stream_ms                              0x20000668   Data           2  link.o(.bss.s_stream_ms)
+    [Anonymous Symbol]                       0x20000668   Section        0  link.o(.bss.s_stream_ms)
+    s_tx                                     0x2000066a   Data         136  link.o(.bss.s_tx)
+    [Anonymous Symbol]                       0x2000066a   Section        0  link.o(.bss.s_tx)
+    s_txt                                    0x200006f4   Data         130  link.o(.bss.s_txt)
+    [Anonymous Symbol]                       0x200006f4   Section        0  link.o(.bss.s_txt)
+    s_uart_ovf                               0x20000776   Data           2  link.o(.bss.s_uart_ovf)
+    [Anonymous Symbol]                       0x20000776   Section        0  link.o(.bss.s_uart_ovf)
+    STACK                                    0x20000778   Section     2048  startup_stm32f10x_md.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$P$D$K$B$S$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$~IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$ROPI$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    SystemInit                                - Undefined Weak Reference
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_Size                           0x000000ec   Number         0  startup_stm32f10x_md.o ABSOLUTE
+    __Vectors                                0x08000000   Data           4  startup_stm32f10x_md.o(RESET)
+    __Vectors_End                            0x080000ec   Data           0  startup_stm32f10x_md.o(RESET)
+    __main                                   0x080000ed   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x080000ed   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x080000f1   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x080000f5   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x080000f5   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x080000f5   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x080000f5   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x080000fd   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x080000fd   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    Reset_Handler                            0x08000101   Thumb Code    12  startup_stm32f10x_md.o(.text)
+    NMI_Handler                              0x0800010d   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    HardFault_Handler                        0x0800010f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    MemManage_Handler                        0x08000111   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    BusFault_Handler                         0x08000113   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    UsageFault_Handler                       0x08000115   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    SVC_Handler                              0x08000117   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DebugMon_Handler                         0x08000119   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    PendSV_Handler                           0x0800011b   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    WWDG_IRQHandler                          0x0800011f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    PVD_IRQHandler                           0x08000121   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    TAMPER_IRQHandler                        0x08000123   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    RTC_IRQHandler                           0x08000125   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    FLASH_IRQHandler                         0x08000127   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    RCC_IRQHandler                           0x08000129   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    EXTI0_IRQHandler                         0x0800012b   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    EXTI1_IRQHandler                         0x0800012d   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    EXTI2_IRQHandler                         0x0800012f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    EXTI3_IRQHandler                         0x08000131   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    EXTI4_IRQHandler                         0x08000133   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DMA1_Channel1_IRQHandler                 0x08000135   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DMA1_Channel2_IRQHandler                 0x08000137   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DMA1_Channel3_IRQHandler                 0x08000139   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DMA1_Channel4_IRQHandler                 0x0800013b   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DMA1_Channel5_IRQHandler                 0x0800013d   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DMA1_Channel6_IRQHandler                 0x0800013f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    DMA1_Channel7_IRQHandler                 0x08000141   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    ADC1_2_IRQHandler                        0x08000143   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    USB_HP_CAN1_TX_IRQHandler                0x08000145   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    USB_LP_CAN1_RX0_IRQHandler               0x08000147   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    CAN1_RX1_IRQHandler                      0x08000149   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    CAN1_SCE_IRQHandler                      0x0800014b   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    EXTI9_5_IRQHandler                       0x0800014d   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    TIM1_BRK_IRQHandler                      0x0800014f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    TIM1_UP_IRQHandler                       0x08000151   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    TIM1_TRG_COM_IRQHandler                  0x08000153   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    TIM1_CC_IRQHandler                       0x08000155   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    TIM2_IRQHandler                          0x08000157   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    TIM4_IRQHandler                          0x0800015b   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    I2C1_EV_IRQHandler                       0x0800015d   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    I2C1_ER_IRQHandler                       0x0800015f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    I2C2_EV_IRQHandler                       0x08000161   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    I2C2_ER_IRQHandler                       0x08000163   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    SPI1_IRQHandler                          0x08000165   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    SPI2_IRQHandler                          0x08000167   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    USART2_IRQHandler                        0x0800016b   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    USART3_IRQHandler                        0x0800016d   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    EXTI15_10_IRQHandler                     0x0800016f   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    RTCAlarm_IRQHandler                      0x08000171   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    USBWakeUp_IRQHandler                     0x08000173   Thumb Code     2  startup_stm32f10x_md.o(.text)
+    ___aeabi_memcpy8$move                    0x0800017d   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memcpy                           0x0800017d   Thumb Code    64  memmovea.o(.text)
+    __aeabi_memcpy4                          0x0800017d   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memmove                          0x0800017d   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memmove4                         0x0800017d   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memmove8                         0x0800017d   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memset                           0x080001bd   Thumb Code    14  memseta.o(.text)
+    __aeabi_memset4                          0x080001bd   Thumb Code     0  memseta.o(.text)
+    __aeabi_memset8                          0x080001bd   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr                           0x080001cb   Thumb Code     4  memseta.o(.text)
+    __aeabi_memclr4                          0x080001cb   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr8                          0x080001cb   Thumb Code     0  memseta.o(.text)
+    _memset$wrapper                          0x080001cf   Thumb Code    18  memseta.o(.text)
+    __scatterload                            0x080001e1   Thumb Code    38  init.o(.text)
+    __scatterload_rt2                        0x080001e1   Thumb Code     0  init.o(.text)
+    SysTick_Handler                          0x08000211   Thumb Code    16  board.o(.text.SysTick_Handler)
+    TIM3_IRQHandler                          0x08000221   Thumb Code   348  softuart.o(.text.TIM3_IRQHandler)
+    USART1_IRQHandler                        0x0800037d   Thumb Code    88  link.o(.text.USART1_IRQHandler)
+    clock_config                             0x080003d5   Thumb Code   138  board.o(.text.clock_config)
+    dbg_init                                 0x08000461   Thumb Code    78  dbg.o(.text.dbg_init)
+    dbg_printf                               0x080004b1   Thumb Code   720  dbg.o(.text.dbg_printf)
+    delay_ms                                 0x08000789   Thumb Code    22  board.o(.text.delay_ms)
+    gps_casic_baud                           0x080007a1   Thumb Code   264  gps.o(.text.gps_casic_baud)
+    gps_casic_mode                           0x080008a9   Thumb Code   262  gps.o(.text.gps_casic_mode)
+    gps_casic_rate                           0x080009b1   Thumb Code   262  gps.o(.text.gps_casic_rate)
+    gps_casic_save                           0x08000ab9   Thumb Code    76  gps.o(.text.gps_casic_save)
+    gps_clear_stats                          0x08000b05   Thumb Code    20  gps.o(.text.gps_clear_stats)
+    gps_poll                                 0x08000b19   Thumb Code    36  gps.o(.text.gps_poll)
+    gps_reset                                0x08000b3d   Thumb Code    66  gps.o(.text.gps_reset)
+    gps_send_nmea                            0x08000b81   Thumb Code   162  gps.o(.text.gps_send_nmea)
+    gps_ubx_cfg_prt                          0x08000c25   Thumb Code   184  gps.o(.text.gps_ubx_cfg_prt)
+    gps_ubx_cfg_rate                         0x08000cdd   Thumb Code   154  gps.o(.text.gps_ubx_cfg_rate)
+    gps_ubx_cfg_save                         0x08000d79   Thumb Code   148  gps.o(.text.gps_ubx_cfg_save)
+    link_init                                0x080012dd   Thumb Code   200  link.o(.text.link_init)
+    link_poll                                0x080013a5   Thumb Code  8168  link.o(.text.link_poll)
+    link_set_gps_ch                          0x08003461   Thumb Code    12  link.o(.text.link_set_gps_ch)
+    main                                     0x0800346d   Thumb Code   280  main.o(.text.main)
+    millis                                   0x08003615   Thumb Code    12  board.o(.text.millis)
+    nmea_feed                                0x08003621   Thumb Code  1736  gps.o(.text.nmea_feed)
+    nmea_last_line                           0x08003cf1   Thumb Code    74  gps.o(.text.nmea_last_line)
+    su_attach                                0x08003d81   Thumb Code   256  softuart.o(.text.su_attach)
+    su_ferr_count                            0x08003e81   Thumb Code    38  softuart.o(.text.su_ferr_count)
+    su_flush                                 0x08003ea9   Thumb Code    46  softuart.o(.text.su_flush)
+    su_init                                  0x08003ed9   Thumb Code   268  softuart.o(.text.su_init)
+    su_ovf_count                             0x08003fe5   Thumb Code    38  softuart.o(.text.su_ovf_count)
+    su_read                                  0x0800400d   Thumb Code    58  softuart.o(.text.su_read)
+    su_set_baud                              0x08004049   Thumb Code   154  softuart.o(.text.su_set_baud)
+    su_write                                 0x080040e5   Thumb Code   170  softuart.o(.text.su_write)
+    systick_init                             0x08004191   Thumb Code    40  board.o(.text.systick_init)
+    __scatterload_copy                       0x080041b9   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x080041c7   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x080041c9   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    Region$$Table$$Base                      0x08004294   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080042b4   Number         0  anon$$obj.o(Region$$Table)
+    g_gps                                    0x20000010   Data          48  gps.o(.bss.g_gps)
+    g_gps_stat                               0x20000040   Data          16  gps.o(.bss.g_gps_stat)
+    __initial_sp                             0x20000f78   Data           0  startup_stm32f10x_md.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x080000ed
+
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000042c8, Max: 0x00010000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000042b4, Max: 0x00010000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08000000   0x08000000   0x000000ec   Data   RO          197    RESET               startup_stm32f10x_md.o
+    0x080000ec   0x080000ec   0x00000000   Code   RO          204  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x080000ec   0x080000ec   0x00000004   Code   RO          221    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x080000f0   0x080000f0   0x00000004   Code   RO          224    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO          226    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO          228    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x080000f4   0x080000f4   0x00000008   Code   RO          229    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO          231    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO          233    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x080000fc   0x080000fc   0x00000004   Code   RO          222    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000100   0x08000100   0x0000007c   Code   RO          198    .text               startup_stm32f10x_md.o
+    0x0800017c   0x0800017c   0x00000040   Code   RO          209    .text               mc_w.l(memmovea.o)
+    0x080001bc   0x080001bc   0x00000024   Code   RO          211    .text               mc_w.l(memseta.o)
+    0x080001e0   0x080001e0   0x00000030   Code   RO          238    .text               mc_w.l(init.o)
+    0x08000210   0x08000210   0x00000010   Code   RO           18    .text.SysTick_Handler  board.o
+    0x08000220   0x08000220   0x0000015c   Code   RO           33    .text.TIM3_IRQHandler  softuart.o
+    0x0800037c   0x0800037c   0x00000058   Code   RO          143    .text.USART1_IRQHandler  link.o
+    0x080003d4   0x080003d4   0x0000008a   Code   RO           14    .text.clock_config  board.o
+    0x0800045e   0x0800045e   0x00000002   PAD
+    0x08000460   0x08000460   0x0000004e   Code   RO          185    .text.dbg_init      dbg.o
+    0x080004ae   0x080004ae   0x00000002   PAD
+    0x080004b0   0x080004b0   0x000002d8   Code   RO          183    .text.dbg_printf    dbg.o
+    0x08000788   0x08000788   0x00000016   Code   RO           22    .text.delay_ms      board.o
+    0x0800079e   0x0800079e   0x00000002   PAD
+    0x080007a0   0x080007a0   0x00000108   Code   RO           88    .text.gps_casic_baud  gps.o
+    0x080008a8   0x080008a8   0x00000106   Code   RO           92    .text.gps_casic_mode  gps.o
+    0x080009ae   0x080009ae   0x00000002   PAD
+    0x080009b0   0x080009b0   0x00000106   Code   RO           90    .text.gps_casic_rate  gps.o
+    0x08000ab6   0x08000ab6   0x00000002   PAD
+    0x08000ab8   0x08000ab8   0x0000004c   Code   RO           94    .text.gps_casic_save  gps.o
+    0x08000b04   0x08000b04   0x00000014   Code   RO           76    .text.gps_clear_stats  gps.o
+    0x08000b18   0x08000b18   0x00000024   Code   RO           82    .text.gps_poll      gps.o
+    0x08000b3c   0x08000b3c   0x00000042   Code   RO           74    .text.gps_reset     gps.o
+    0x08000b7e   0x08000b7e   0x00000002   PAD
+    0x08000b80   0x08000b80   0x000000a2   Code   RO           84    .text.gps_send_nmea  gps.o
+    0x08000c22   0x08000c22   0x00000002   PAD
+    0x08000c24   0x08000c24   0x000000b8   Code   RO          100    .text.gps_ubx_cfg_prt  gps.o
+    0x08000cdc   0x08000cdc   0x0000009a   Code   RO          102    .text.gps_ubx_cfg_rate  gps.o
+    0x08000d76   0x08000d76   0x00000002   PAD
+    0x08000d78   0x08000d78   0x00000094   Code   RO          104    .text.gps_ubx_cfg_save  gps.o
+    0x08000e0c   0x08000e0c   0x0000005c   Code   RO          118    .text.handle_gsa    gps.o
+    0x08000e68   0x08000e68   0x00000474   Code   RO          116    .text.handle_rmc    gps.o
+    0x080012dc   0x080012dc   0x000000c8   Code   RO          147    .text.link_init     link.o
+    0x080013a4   0x080013a4   0x00001fe8   Code   RO          149    .text.link_poll     link.o
+    0x0800338c   0x0800338c   0x000000d2   Code   RO          151    .text.link_send     link.o
+    0x0800345e   0x0800345e   0x00000002   PAD
+    0x08003460   0x08003460   0x0000000c   Code   RO          145    .text.link_set_gps_ch  link.o
+    0x0800346c   0x0800346c   0x000001a8   Code   RO            2    .text.main          main.o
+    0x08003614   0x08003614   0x0000000c   Code   RO           20    .text.millis        board.o
+    0x08003620   0x08003620   0x000006d0   Code   RO           80    .text.nmea_feed     gps.o
+    0x08003cf0   0x08003cf0   0x0000004a   Code   RO           78    .text.nmea_last_line  gps.o
+    0x08003d3a   0x08003d3a   0x00000002   PAD
+    0x08003d3c   0x08003d3c   0x00000042   Code   RO          114    .text.sentence_is   gps.o
+    0x08003d7e   0x08003d7e   0x00000002   PAD
+    0x08003d80   0x08003d80   0x00000100   Code   RO           37    .text.su_attach     softuart.o
+    0x08003e80   0x08003e80   0x00000026   Code   RO           61    .text.su_ferr_count  softuart.o
+    0x08003ea6   0x08003ea6   0x00000002   PAD
+    0x08003ea8   0x08003ea8   0x0000002e   Code   RO           49    .text.su_flush      softuart.o
+    0x08003ed6   0x08003ed6   0x00000002   PAD
+    0x08003ed8   0x08003ed8   0x0000010c   Code   RO           35    .text.su_init       softuart.o
+    0x08003fe4   0x08003fe4   0x00000026   Code   RO           59    .text.su_ovf_count  softuart.o
+    0x0800400a   0x0800400a   0x00000002   PAD
+    0x0800400c   0x0800400c   0x0000003a   Code   RO           45    .text.su_read       softuart.o
+    0x08004046   0x08004046   0x00000002   PAD
+    0x08004048   0x08004048   0x0000009a   Code   RO           39    .text.su_set_baud   softuart.o
+    0x080040e2   0x080040e2   0x00000002   PAD
+    0x080040e4   0x080040e4   0x000000aa   Code   RO           53    .text.su_write      softuart.o
+    0x0800418e   0x0800418e   0x00000002   PAD
+    0x08004190   0x08004190   0x00000028   Code   RO           16    .text.systick_init  board.o
+    0x080041b8   0x080041b8   0x0000000e   Code   RO          242    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080041c6   0x080041c6   0x00000002   Code   RO          243    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080041c8   0x080041c8   0x0000000e   Code   RO          244    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x080041d6   0x080041d6   0x0000007f   Data   RO            5    .rodata.str1.1      main.o
+    0x08004255   0x08004255   0x0000002c   Data   RO          126    .rodata.str1.1      gps.o
+    0x08004281   0x08004281   0x00000011   Data   RO          187    .rodata.str1.1      dbg.o
+    0x08004292   0x08004292   0x00000002   PAD
+    0x08004294   0x08004294   0x00000020   Data   RO          241    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080042b8, Size: 0x00000f78, Max: 0x00005000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x080042b8   0x00000004   Data   RW           65    .data.s_baud        softuart.o
+    0x20000004   0x080042bc   0x00000004   Data   RW          165    .data.s_gps_baud    link.o
+    0x20000008   0x080042c0   0x00000001   Data   RW            4    .data.s_gps_ch      main.o
+    0x20000009   0x080042c1   0x00000001   PAD
+    0x2000000a   0x080042c2   0x00000002   Data   RW          166    .data.s_gps_rate    link.o
+    0x2000000c   0x080042c4   0x00000001   Data   RW          167    .data.s_proto       link.o
+    0x2000000d   0x080042c5   0x00000003   PAD
+    0x20000010        -       0x00000030   Zero   RW          120    .bss.g_gps          gps.o
+    0x20000040        -       0x00000010   Zero   RW          121    .bss.g_gps_stat     gps.o
+    0x20000050        -       0x000002c8   Zero   RW           64    .bss.s_ch           softuart.o
+    0x20000318        -       0x00000001   Zero   RW           63    .bss.s_ch_cnt       softuart.o
+    0x20000319   0x080042c5   0x00000001   PAD
+    0x2000031a        -       0x00000002   Zero   RW          159    .bss.s_crc_err      link.o
+    0x2000031c        -       0x00000001   Zero   RW          162    .bss.s_evt_seq      link.o
+    0x2000031d   0x080042c5   0x00000003   PAD
+    0x20000320        -       0x00000050   Zero   RW          128    .bss.s_fld          gps.o
+    0x20000370        -       0x00000001   Zero   RW          157    .bss.s_gps_ch       link.o
+    0x20000371   0x080042c5   0x00000003   PAD
+    0x20000374        -       0x00000065   Zero   RW          124    .bss.s_last         gps.o
+    0x200003d9   0x080042c5   0x00000001   PAD
+    0x200003da        -       0x00000002   Zero   RW          123    .bss.s_last_len     gps.o
+    0x200003dc        -       0x00000001   Zero   RW          122    .bss.s_len          gps.o
+    0x200003dd   0x080042c5   0x00000003   PAD
+    0x200003e0        -       0x00000065   Zero   RW          125    .bss.s_line         gps.o
+    0x20000445   0x080042c5   0x00000003   PAD
+    0x20000448        -       0x00000004   Zero   RW           24    .bss.s_ms           board.o
+    0x2000044c        -       0x00000001   Zero   RW          127    .bss.s_nfld         gps.o
+    0x2000044d   0x080042c5   0x00000003   PAD
+    0x20000450        -       0x00000080   Zero   RW          169    .bss.s_pl           link.o
+    0x200004d0        -       0x00000100   Zero   RW          156    .bss.s_ring         link.o
+    0x200005d0        -       0x00000002   Zero   RW          154    .bss.s_ring_head    link.o
+    0x200005d2        -       0x00000002   Zero   RW          155    .bss.s_ring_tail    link.o
+    0x200005d4        -       0x00000088   Zero   RW          164    .bss.s_rx           link.o
+    0x2000065c        -       0x00000004   Zero   RW          160    .bss.s_rx_frames    link.o
+    0x20000660        -       0x00000002   Zero   RW          158    .bss.s_rx_len       link.o
+    0x20000662   0x080042c5   0x00000002   PAD
+    0x20000664        -       0x00000004   Zero   RW          163    .bss.s_stream_last  link.o
+    0x20000668        -       0x00000002   Zero   RW          161    .bss.s_stream_ms    link.o
+    0x2000066a        -       0x00000088   Zero   RW          170    .bss.s_tx           link.o
+    0x200006f2   0x080042c5   0x00000002   PAD
+    0x200006f4        -       0x00000082   Zero   RW          168    .bss.s_txt          link.o
+    0x20000776        -       0x00000002   Zero   RW          153    .bss.s_uart_ovf     link.o
+    0x20000778        -       0x00000800   Zero   RW          195    STACK               startup_stm32f10x_md.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+       228          0          0          0          4       2743   board.o
+       806         32         17          0          0       6454   dbg.o
+      4750          8         44          0        350      24345   gps.o
+      8678        102          0          7        808      49956   link.o
+       424        144        127          1          0       1251   main.o
+      1376          0          0          4        713      10337   softuart.o
+       124          8        236          0       2048        424   startup_stm32f10x_md.o
+
+    ----------------------------------------------------------------------
+     16420        294        458         16       3944      95510   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+        34          0          2          4         21          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        30          0          0          0          0          0   handlers.o
+        48         10          0          0          0         68   init.o
+        64          0          0          0          0         76   memmovea.o
+        36          0          0          0          0        108   memseta.o
+
+    ----------------------------------------------------------------------
+       198         18          0          0          0        252   Library Totals
+         0          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+       198         18          0          0          0        252   mc_w.l
+
+    ----------------------------------------------------------------------
+       198         18          0          0          0        252   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     16618        312        458         16       3944      95762   Grand Totals
+     16618        312        458         16       3944      95762   ELF Image Totals
+     16618        312        458         16          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                17076 (  16.68kB)
+    Total RW  Size (RW Data + ZI Data)              3960 (   3.87kB)
+    Total ROM Size (Code + RO Data + RW Data)      17092 (  16.69kB)
+
+==============================================================================
+

@@ -1,0 +1,39 @@
+Dependencies for Project 'gps_bridge', Target 'gps_bridge': (DO NOT MODIFY !)
+CompilerVersion: 6240000::V6.24::ARMCLANG
+F (.\main.c)(0x6B015CCA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I .-ID:/mdk/keilpack/Keil/STM32F1xx_DFP/2.4.1/Device/Include-D__UVISION_VERSION="543" -DSTM32F10X_MD-o ./objects/main.o -MMD)
+I (board.h)(0x6B015FD2)
+I (f103.h)(0x6B016655)
+I (softuart.h)(0x6B015921)
+I (gps.h)(0x6B01664D)
+I (link.h)(0x6B016412)
+I (dbg.h)(0x6B015CC0)
+F (.\board.c)(0x6B015A6D)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I .-ID:/mdk/keilpack/Keil/STM32F1xx_DFP/2.4.1/Device/Include-D__UVISION_VERSION="543" -DSTM32F10X_MD-o ./objects/board.o -MMD)
+I (board.h)(0x6B015FD2)
+I (f103.h)(0x6B016655)
+F (.\softuart.c)(0x6B015FE5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I .-ID:/mdk/keilpack/Keil/STM32F1xx_DFP/2.4.1/Device/Include-D__UVISION_VERSION="543" -DSTM32F10X_MD-o ./objects/softuart.o -MMD)
+I (softuart.h)(0x6B015921)
+I (board.h)(0x6B015FD2)
+I (f103.h)(0x6B016655)
+F (.\gps.c)(0x6B01664D)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I .-ID:/mdk/keilpack/Keil/STM32F1xx_DFP/2.4.1/Device/Include-D__UVISION_VERSION="543" -DSTM32F10X_MD-o ./objects/gps.o -MMD)
+I (gps.h)(0x6B01664D)
+I (softuart.h)(0x6B015921)
+I (board.h)(0x6B015FD2)
+I (f103.h)(0x6B016655)
+F (.\link.c)(0x6B01664D)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I .-ID:/mdk/keilpack/Keil/STM32F1xx_DFP/2.4.1/Device/Include-D__UVISION_VERSION="543" -DSTM32F10X_MD-o ./objects/link.o -MMD)
+I (link.h)(0x6B016412)
+I (board.h)(0x6B015FD2)
+I (f103.h)(0x6B016655)
+I (softuart.h)(0x6B015921)
+I (gps.h)(0x6B01664D)
+I (dbg.h)(0x6B015CC0)
+F (.\dbg.c)(0x6B015CC0)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I .-ID:/mdk/keilpack/Keil/STM32F1xx_DFP/2.4.1/Device/Include-D__UVISION_VERSION="543" -DSTM32F10X_MD-o ./objects/dbg.o -MMD)
+I (dbg.h)(0x6B015CC0)
+I (board.h)(0x6B015FD2)
+I (f103.h)(0x6B016655)
+F (.\startup_stm32f10x_md.s)(0x6B015EBB)(--cpu Cortex-M3 -g --pd "__MICROLIB SETA 1" --diag_suppress=A1950W-ID:\mdk\keilpack\Keil\STM32F1xx_DFP\2.4.1\Device\Include--pd "__UVISION_VERSION SETA 543"--pd "STM32F10X_MD SETA 1"--list .\listings\startup_stm32f10x_md.lst--xref -o .\objects\startup_stm32f10x_md.o--depend .\objects\startup_stm32f10x_md.d)
+F (.\f103.h)(0x6B016655)()
+F (.\board.h)(0x6B015FD2)()
+F (.\softuart.h)(0x6B015921)()
+F (.\gps.h)(0x6B01664D)()
+F (.\link.h)(0x6B016412)()
+F (.\dbg.h)(0x6B015CC0)()

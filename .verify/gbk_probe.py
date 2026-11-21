@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+import sys
+sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+frame = bytes([0xAA, 0x55, 0x21, 0x00, 0x24, 0x00, 0x01, 0x03, 0x08, 0x0A,
+               0x36, 0x33, 0xD0, 0x17, 0x30, 0xB3, 0x5A, 0x45, 0xB4, 0xD6,
+               0x01, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+               0x48, 0x7C, 0x07, 0x02, 0xEA, 0x07, 0x0B, 0x15, 0x96, 0x00,
+               0x00, 0x00, 0xE7, 0x6B])
+
+print("frame len =", len(frame))
+txt = frame.decode("gbk", "replace")
+esc = txt.encode("unicode_escape").decode("ascii")
+print("decoded as GBK (escaped) =", esc)
+print()
+for i in range(0, 12, 2):
+    b = frame[i:i + 2]
+    try:
+        s = b.decode("gbk")
+        s = s.encode("unicode_escape").decode("ascii")
+    except Exception:
+        s = "?"
+    print("  %-6s -> %s" % (b.hex(" ").upper(), s))
