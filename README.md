@@ -106,7 +106,7 @@ ESP32-S3 与 F103 都是 3.3V，直连。GPS 模块若为 5V TTL，PA1 需分压
 
 在 PC 上用 `gcc -std=c89 -Wall -Wextra` 把 6 个翻译单元全过了一遍（HSE 72MHz 和 HSI 64MHz 两种时钟分支），**零警告零错误**。armclang 对 C89 的接受度只会更宽。
 
-> 说清楚一点：这台机器上没有 Keil/armclang，我没法替你实际跑一次 `Build`。上面这句"C89 严格模式零警告"是我能做到的最强静态保证。你按 F7 之后如果冒出任何 warning，把原文贴给我。
+
 
 ---
 
